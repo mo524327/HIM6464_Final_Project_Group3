@@ -210,33 +210,230 @@ Write here
 /* PART 4: EXECUTIVE RECOMMENDATION                                  */
 /*************************************************************************/
 
-ods text = "
-^{style [fontweight=bold fontsize=14pt] Executive Recommendation}
+ods text = "^{style [fontweight=bold fontsize=12pt] Executive Recommendation}";
 
-Include:
+ods text = "Prepared for the Chief Quality Officer and Quality Improvement
+Committee by the Group 3 health informatics consulting team.";
 
-* Summary of findings
-* Recommended interventions
-* Data infrastructure recommendations
-* Metrics to monitor
-* Final recommendation
-";
+ods text = "^{style [fontweight=bold fontsize=12pt] Summary of Findings}";
+
+ods text = "Our consulting team was commissioned to evaluate breast cancer
+screening performance, identify populations at increased risk
+of overdue screening, and assess the reliability of electronic
+health record (EHR) data used in organizational quality reporting.
+
+Sprague et al. (2021) identified geographic distance, limited
+healthcare resources, and access to specialized services as
+important barriers to breast cancer control in rural communities.
+The assigned Harvard-affiliated CRICO case study illustrates how
+an automated EHR reporting error can lead to incorrect patient
+communication and delayed diagnosis. Together, these sources
+demonstrate that screening improvement requires both operational
+and technological interventions.
+
+Our primary research question examined whether missed appointment
+history was associated with being up-to-date on breast cancer
+screening among patients aged 40-74 after adjusting for age,
+insurance type, rural versus urban residence, and primary care
+provider assignment.
+
+Preliminary analysis of 500 patient records identified an overall
+documented screening completion rate of 76.4 percent. Screening
+completion was 78.9 percent among patients with no missed
+appointments, 76.2 percent among patients with one missed
+appointment, and 66.2 percent among patients with two missed
+appointments. These findings suggest that repeated missed
+appointments may help identify patients who would benefit from
+targeted outreach.
+
+Rural patients also demonstrated lower documented screening
+completion than urban patients, at 70.6 percent and 79.4 percent,
+respectively. Final regression estimates and statistical
+interpretations should be reconciled with the completed SAS
+output before submission.
+
+As discussed in our EHR validity assessment, missing external
+imaging and follow-up documentation may incorrectly classify
+patients as overdue or lost to follow-up. Incomplete records
+may also contribute to duplicate imaging, unnecessary costs,
+patient anxiety, and delayed diagnosis. Therefore, documented
+screening completion should not be interpreted as a perfect
+measure of actual screening performance. The observational
+analysis also cannot establish causation.";
+
+ods text = "^{style [fontweight=bold fontsize=12pt] Recommended Intervention 1: Targeted Patient Navigation}";
+
+ods text = "Leadership should implement a patient navigation program that
+prioritizes patients with repeated missed appointments and
+overdue breast cancer screening. Navigators should identify
+individual barriers, facilitate rescheduling, coordinate
+transportation assistance, and communicate through patient
+preferred contact methods.
+
+The Community Preventive Services Task Force supports patient
+navigation as an evidence-based approach to increasing breast
+cancer screening. This intervention directly addresses our
+primary research question by treating missed appointments as
+potential indicators of access barriers rather than patient
+noncompliance.
+
+Expected benefits include improved appointment attendance,
+increased screening completion, and more equitable access to
+preventive services.";
+
+ods text = "^{style [fontweight=bold fontsize=12pt] Recommended Intervention 2: Improve Rural Access}";
+
+ods text = "The organization should pilot partnerships with community
+clinics and mobile mammography providers to reduce travel
+requirements for rural patients. Extended appointment hours,
+coordinated visits, and transportation assistance should also
+be evaluated.
+
+Sprague et al. (2021) identified geographic barriers and
+limited access to specialized services as important challenges
+in rural breast cancer control. Reducing structural barriers
+is also consistent with evidence-based cancer screening
+recommendations from the Community Preventive Services
+Task Force.
+
+Expected benefits include improved rural screening
+participation and reduced travel burdens. Partnerships
+should include reliable access to diagnostic imaging and
+biopsy services when abnormal findings require follow-up.";
+
+ods text = "^{style [fontweight=bold fontsize=12pt] Recommended Intervention 3: Closed-Loop EHR Follow-Up}";
+
+ods text = "The organization should establish an EHR-based workflow that
+tracks imaging orders, finalized results, provider acknowledgment,
+patient notification, and completion of recommended diagnostic
+follow-up.
+
+Automated safeguards should prevent incomplete or unsigned
+reports from generating final patient communications.
+Unresolved abnormal findings should appear on an exception
+dashboard with designated clinical ownership and escalation
+procedures.
+
+The assigned CRICO case study demonstrates the potential
+patient safety consequences of inappropriate automation
+and incomplete reporting.
+
+Expected benefits include fewer unresolved diagnostic
+recommendations, improved patient safety, and greater
+accountability throughout the breast imaging process.";
+
+ods text = "^{style [fontweight=bold fontsize=12pt] Data Infrastructure Recommendations}";
+
+ods text = "First, the organization should strengthen interoperability
+with external imaging facilities through health information
+exchange, standardized clinical data exchange, and reliable
+patient matching. External imaging reports and prior images
+should be reconciled before patients are classified as
+overdue whenever possible.
+
+Second, leadership should establish formal data governance
+for breast cancer screening measures. This should include
+standardized measure definitions, routine validation against
+source records, documentation completeness audits, and clear
+ownership of quality reporting.
+
+A centralized dashboard should distinguish confirmed overdue
+screenings from cases with incomplete external documentation.
+EHR templates and automated notification processes should
+also undergo periodic testing with frontline clinicians.
+These improvements would strengthen organizational decision
+making and support appropriate allocation of resources.";
+
+ods text = "^{style [fontweight=bold fontsize=12pt] Measuring Success}";
+
+ods text = "Leadership should monitor three performance indicators over
+the next 12 months.
+
+1. Validated breast cancer screening completion rate:
+Increase from the preliminary baseline of 76.4 percent to
+at least 85 percent. This measures overall preventive care
+performance.
+
+2. Screening completion among patients with two missed
+appointments: Increase from 66.2 percent to at least
+80 percent. This evaluates improvement within the primary
+population identified through our analysis.
+
+3. Timely documented follow-up of actionable abnormal
+imaging findings: Achieve at least 95 percent within
+clinically appropriate timeframes. This measures diagnostic
+safety and care coordination.
+
+These proposed targets are planning goals rather than
+established organizational benchmarks. Performance should
+be stratified by rural versus urban residence, insurance
+type, and clinic location. Leadership should review results
+quarterly and refine interventions as needed.";
+
+ods text = "^{style [fontweight=bold fontsize=12pt] Final Recommendation}";
+
+ods text = "We recommend that organizational leadership invest in a
+phased breast cancer screening quality improvement initiative
+combining patient navigation, rural healthcare access,
+and EHR-enabled patient safety improvements.
+
+Our preliminary findings identify repeated missed appointments
+and rural residence as potential indicators of lower documented
+screening completion. However, incomplete clinical records
+demonstrate the need for simultaneous investment in data
+reliability.
+
+Leadership should begin with a 90-day implementation pilot,
+validate baseline measures, assign operational and technical
+accountability, and evaluate outcomes quarterly before
+expanding the initiative.
+
+Improving screening performance should not be viewed solely
+as increasing the number of mammograms performed. The broader
+objective is to ensure equitable access, trustworthy clinical
+information, timely diagnostic follow-up, and safer patient
+care.";
 
 /*************************************************************************/
 /* PART 5: AI EVALUATION			                                     */
 /*************************************************************************/
 
+ods text = "^{style [fontweight=bold fontsize=14pt] AI Evaluation}";
+
 ods text = "
-^{style [fontweight=bold fontsize=14pt] Executive Recommendation}
+I selected ChatGPT instead of Microsoft Copilot or Claude
+because its ability to synthesize statistical findings,
+scientific literature, and health informatics concepts was
+particularly useful for developing an executive recommendation.
+The intended audience was healthcare leadership, requiring
+a professional, concise, and actionable narrative rather
+than a highly technical statistical report. ChatGPT effectively
+organized the preliminary findings into meaningful recommendations,
+connected the proposed interventions to the research question,
+and suggested measurable performance indicators. It also helped
+distinguish operational barriers associated with missed appointments
+from technological challenges associated with incomplete EHR
+documentation.
+";
 
-Discuss the following 1-2 paragraphs:
-•	Why that AI platform was selected instead of the others
-•	What the AI did well
-•	What information was missing
-•	What information required verification
-•	Any potential inaccuracies
-•	Whether the output was appropriate for the audience
-
+ods text = "
+Despite these strengths, the AI-generated content required
+critical evaluation and independent verification. The original
+repository did not contain completed SAS output, so preliminary
+statistical calculations require comparison with the final
+SAS results. Scientific references, odds ratio interpretations,
+and claims regarding intervention effectiveness also require
+verification. A potential limitation is that the AI may present
+observational associations as stronger evidence than warranted.
+Additionally, the proposed performance targets are recommendations
+rather than established organizational benchmarks. The AI output
+was generally appropriate for the Chief Quality Officer and
+Quality Improvement Committee, but human review remains necessary
+to ensure statistical accuracy, appropriate interpretation,
+and organizational feasibility. This experience demonstrates
+that generative AI can support healthcare communication and
+decision-making but should not replace independent analysis,
+source verification, or professional accountability.
 ";
 /*************************************************************************/
 /* CLOSE ODS                                                            */
