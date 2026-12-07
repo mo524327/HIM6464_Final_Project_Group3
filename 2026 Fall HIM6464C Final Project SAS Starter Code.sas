@@ -398,17 +398,42 @@ care.";
 /* PART 5: AI EVALUATION			                                     */
 /*************************************************************************/
 
+ods text = "^{style [fontweight=bold fontsize=14pt] AI Evaluation}";
+
 ods text = "
-^{style [fontweight=bold fontsize=14pt] Executive Recommendation}
+I selected ChatGPT instead of Microsoft Copilot or Claude
+because its ability to synthesize statistical findings,
+scientific literature, and health informatics concepts was
+particularly useful for developing an executive recommendation.
+The intended audience was healthcare leadership, requiring
+a professional, concise, and actionable narrative rather
+than a highly technical statistical report. ChatGPT effectively
+organized the preliminary findings into meaningful recommendations,
+connected the proposed interventions to the research question,
+and suggested measurable performance indicators. It also helped
+distinguish operational barriers associated with missed appointments
+from technological challenges associated with incomplete EHR
+documentation.
+";
 
-Discuss the following 1-2 paragraphs:
-•	Why that AI platform was selected instead of the others
-•	What the AI did well
-•	What information was missing
-•	What information required verification
-•	Any potential inaccuracies
-•	Whether the output was appropriate for the audience
-
+ods text = "
+Despite these strengths, the AI-generated content required
+critical evaluation and independent verification. The original
+repository did not contain completed SAS output, so preliminary
+statistical calculations require comparison with the final
+SAS results. Scientific references, odds ratio interpretations,
+and claims regarding intervention effectiveness also require
+verification. A potential limitation is that the AI may present
+observational associations as stronger evidence than warranted.
+Additionally, the proposed performance targets are recommendations
+rather than established organizational benchmarks. The AI output
+was generally appropriate for the Chief Quality Officer and
+Quality Improvement Committee, but human review remains necessary
+to ensure statistical accuracy, appropriate interpretation,
+and organizational feasibility. This experience demonstrates
+that generative AI can support healthcare communication and
+decision-making but should not replace independent analysis,
+source verification, or professional accountability.
 ";
 /*************************************************************************/
 /* CLOSE ODS                                                            */
