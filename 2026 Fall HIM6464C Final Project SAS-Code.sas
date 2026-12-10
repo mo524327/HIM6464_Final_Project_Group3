@@ -200,11 +200,21 @@ title;
 /* PART 3: EHR DATA VALIDITY                                         */
 /*************************************************************************/
 
-ods text = "
-^{style [fontweight=bold fontsize=14pt] EHR Data Validity Assessment}
+ods text = "^{style [fontweight=bold fontsize=14pt] EHR Data Validity Assessment}";
 
-Write here
-";
+ods text = 'Age, sex, date of birth, appointments, labs, medical record number or Social Security number, and insurance number are among the variables most likely to be captured correctly in the EHR. Mammograms, Breast Imaging Reporting and Data System (BI-RADS) reports, treatment plans, and results for specimens sent to a specialty lab are more likely to be incomplete and inconsistent. In the Harvard case study, the EHR defaulted to draft and saved the record even though it was unfinished. In addition to being marked draft, the patient''s record was marked normal.';
+
+ods text = 'Missing external healthcare encounters can place patients in the wrong categories. For example, if a provider does not have a patient''s previous records, a patient who was seen at another facility and had tests run there may appear to be a new patient who has never been evaluated for the current condition.';
+
+ods text = 'Patients often seek second opinions because clinicians can reasonably disagree about diagnoses and treatment, especially in complex cases (Bitterman, 2025). When a patient seeks another professional''s opinion after an abnormal result or a result they disagree with, loss to follow-up bias can occur. The patient appears to have stopped receiving care, when in reality they went to another doctor and followed that doctor''s treatment plan. Without documentation of this follow-up, the patient''s record shows a gap.';
+
+ods text = 'Missing outside mammograms also affect results. If a patient gets a mammogram somewhere other than their primary care provider and the results are never sent to be uploaded to their chart, the patient appears overdue for screening. Without the results of the last mammogram, a doctor may have to repeat the test, because mammograms are usually read by comparison with earlier images. The doctor looks for changes over time, however significant or insignificant they may be. Without prior images or an up-to-date medical record, tests, biopsies, and screenings may be duplicated. Doctors also like to review results themselves, regardless of whether another professional has given an opinion on the diagnosis, so pivotal images or results can be missed or misinterpreted.';
+
+ods text = 'Repeating tests and imaging lowers the overall quality of care and slows it down. The patient must wait for results, a physician must review them, and some lab tests must be sent to other facilities. These delays increase the chances of medical errors, misdiagnosis, and delayed diagnosis, and they threaten patient safety. Patients who must repeat past tests, such as biopsies and x-rays, may experience anxiety, stress, unease, and a loss of confidence in their care. Repetition is also a financial burden. Some insurers cover certain labs or tests only once a year, so patients may have to pay out of pocket for repeats. Delayed treatment is usually more expensive as well; for example, removing a small mole for testing costs far less than months of chemotherapy.';
+
+ods text = 'In the Harvard case file, the patient waited 18 months, during which her health declined and she progressed to stage II breast cancer. It is possible that an earlier diagnosis would have kept her illness from progressing to stage II.';
+
+ods text = 'Bitterman, A. D. (2025, April 28). Second opinions are a good idea--but there are caveats. American Medical Association. https://www.ama-assn.org/public-health/prevention-wellness/second-opinions-are-good-idea-there-are-caveats';
 
 /*************************************************************************/
 /* PART 4: EXECUTIVE RECOMMENDATION                                  */
