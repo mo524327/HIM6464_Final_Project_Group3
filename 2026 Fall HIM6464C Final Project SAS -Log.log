@@ -1,0 +1,587 @@
+NOTE: Copyright (c) 2025 by SAS Institute Inc., Cary, NC, USA.
+NOTE: SAS (r) Proprietary Software 9.4 (TS1M9)
+      Licensed to UNIV OF CENTRAL FL, BOARD OF TRUSTEES - T&R - SFA, Site 70140745.
+NOTE: This session is executing on the X64_DSRV+  platform.
+
+
+
+NOTE: Analytical products:
+
+      SAS/STAT 15.4
+      SAS/ETS 15.4
+      SAS/OR 15.4
+      SAS/IML 15.4
+      SAS/QC 15.4
+
+NOTE: Additional host information:
+
+ X64_DSRV+ WIN 10.0.26100  Server
+
+NOTE: SAS initialization used:
+      real time           0.98 seconds
+      cpu time            1.10 seconds
+
+NOTE: Unable to open SASUSER.REGSTRY. WORK.REGSTRY will be opened instead.
+NOTE: All registry changes will be lost at the end of the session.
+WARNING: Unable to copy SASUSER registry to WORK registry. Because of this,
+WARNING: you will not see registry customizations during this session.
+NOTE: Unable to open SASUSER.PROFILE. WORK.PROFILE will be opened instead.
+NOTE: All profile changes will be lost at the end of the session.
+NOTE: This SAS session is using a registry in WORK.  All changes will be lost
+NOTE: at the end of this session.
+1    /*************************************************************************/
+2    /* HIM 6464C Final Project                                               */
+3    /* Evidence-Based Quality Improvement Analytics Project                  */
+4    /*************************************************************************/
+5
+6    /* Name(s): Monir Moghaddas*/
+7    /* Group #: 3*/
+8    /* GitHub URL: */
+9    /* Research Question: Among patients aged 40-74, how is a history of missed appointments associated with the likelihood of being
+9  ! up-to-date on breast cancer screening after adjusting for age, insurance type, rural versus urban residence, and primary care provider
+9  !  assignment? */
+10
+11   /*************************************************************************/
+12   /* LIBNAME STATEMENT */
+13   /*************************************************************************/
+14
+15   libname final "\\net.ucf.edu\Users\KnightsDrive\mo524327\Final Project";
+NOTE: Libref FINAL was successfully assigned as follows:
+      Engine:        V9
+      Physical Name: \\net.ucf.edu\Users\KnightsDrive\mo524327\Final Project
+16
+17   proc contents data=final.bc;
+NOTE: Writing HTML Body file: sashtml.htm
+18   run;
+
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.16 seconds
+      cpu time            0.15 seconds
+
+
+19
+20   /*************************************************************************/
+21   /* ODS HTML SETUP                                                       */
+22   /*************************************************************************/
+23
+24   ods html path="\\net.ucf.edu\Users\KnightsDrive\mo524327\Final Project"
+25   file="Final_Project.html"
+26   style=htmlblue;
+NOTE: Writing HTML Body file: Final_Project.html
+27
+28   ods graphics on;
+29   ods escapechar='^';
+30
+31   title;
+32   footnote;
+33
+34   /*************************************************************************/
+35   /* PART 1: RESEARCH QUESTION                                         */
+36   /*************************************************************************/
+37
+38   ods text = "
+39   ^{style [fontweight=bold fontsize=14pt] Research Question}
+40
+41   Among patients aged 40-74, how is a history of missed
+42   appointments associated with the likelihood of being
+43   up-to-date on breast cancer screening after adjusting
+44   for age, insurance type, rural versus urban residence,
+45   and primary care provider assignment?
+46
+47   Hypothesis:
+48   Patients with a history of missed appointments are
+49   less likely to be up-to-date on breast cancer screening.
+50
+51   ";
+52
+53   /*************************************************************************/
+54   /* PART 2: ANALYSIS                                                      */
+55   /*************************************************************************/
+56   ods escapechar='^';
+57
+58   ods text = "
+59   ^{style [fontweight=bold fontsize=14pt] Methods}
+60
+61   Data Preparation and Formats";
+62
+63   proc format;
+64       value noshowfmt
+65           0 = '0 Missed Appointments'
+66           1 = '1 Missed Appointment'
+67           2 = '2 Missed Appointments';
+NOTE: Format NOSHOWFMT has been output.
+68   run;
+
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+
+
+69
+70   data final.bc_data;
+71       set final.bc;
+72
+73       if Up_To_Date_Screening = 'Yes' then Screening = 1;
+74       else if Up_To_Date_Screening = 'No' then Screening = 0;
+75
+76       label
+77           Age = 'Patient Age'
+78           Race_Ethnicity = 'Race and Ethnicity'
+79           Insurance = 'Insurance Type'
+80           Rural_Urban = 'Patient Residence'
+81           No_Show_History = 'Missed Appointment History'
+82           PCP_Assigned = 'Primary Care Provider Assigned'
+83           Up_To_Date_Screening = 'Breast Cancer Screening Status'
+84           Screening = 'Screening Completion';
+85
+86       format No_Show_History noshowfmt.;
+87   run;
+
+NOTE: There were 500 observations read from the data set FINAL.BC.
+NOTE: The data set FINAL.BC_DATA has 500 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.03 seconds
+
+
+88
+89   /*************************************************************************/
+90   /* TABLE 1: DESCRIPTIVE ANALYSIS                                        */
+91   /*************************************************************************/
+92
+93   title1 "Table 1. Study Population Characteristics";
+94
+95   proc means data=final.bc_data n mean std min max maxdec=2;
+96       var Age;
+97   run;
+
+NOTE: There were 500 observations read from the data set FINAL.BC_DATA.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.03 seconds
+
+
+98
+99   proc freq data=final.bc_data;
+100      tables Race_Ethnicity
+101             Insurance
+102             Rural_Urban
+103             No_Show_History
+104             PCP_Assigned
+105             Up_To_Date_Screening / missing;
+106  run;
+
+NOTE: There were 500 observations read from the data set FINAL.BC_DATA.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.03 seconds
+
+
+107
+108  title;
+109
+110  /*************************************************************************/
+111  /* TABLE 2: RESEARCH QUESTION ANALYSIS                                    */
+112  /*************************************************************************/
+113
+114  title1 "Table 2. Breast Cancer Screening by Missed Appointment History";
+115
+116  proc freq data=final.bc_data;
+117      tables No_Show_History*Up_To_Date_Screening
+118             / chisq nocol nopercent;
+119  run;
+
+NOTE: There were 500 observations read from the data set FINAL.BC_DATA.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.03 seconds
+
+
+120
+121  title;
+122
+123
+124  /*************************************************************************/
+125  /* GRAPH 1                                                              */
+126  /*************************************************************************/
+127
+128  title1 "Figure 1. Breast Cancer Screening by Missed Appointment History";
+129
+130  proc sgplot data=final.bc_data;
+131      vbar No_Show_History / response=Screening
+132                             stat=mean
+133                             datalabel;
+134      format Screening percent8.1;
+135
+136      xaxis label="Missed Appointment History";
+137      yaxis label="Screening Completion Rate"
+138            values=(0 to 1 by 0.2)
+139            grid;
+140  run;
+
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.39 seconds
+      cpu time            0.12 seconds
+
+NOTE: There were 500 observations read from the data set FINAL.BC_DATA.
+
+141
+142  title;
+143
+144
+145  /*************************************************************************/
+146  /* GRAPH 2                                                              */
+147  /*************************************************************************/
+148
+149  title1 "Figure 2. Breast Cancer Screening by Patient Residence";
+150
+151  proc sgplot data=final.bc_data;
+152      vbar Rural_Urban / response=Screening
+153                         stat=mean
+154                         datalabel;
+155      format Screening percent8.1;
+156
+157      xaxis label="Patient Residence";
+158      yaxis label="Screening Completion Rate"
+159            values=(0 to 1 by 0.2)
+160            grid;
+161  run;
+
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.18 seconds
+      cpu time            0.06 seconds
+
+NOTE: There were 500 observations read from the data set FINAL.BC_DATA.
+
+162
+163  title;
+164
+165  /*************************************************************************/
+166  /* CRUDE LOGISTIC REGRESSION                                            */
+167  /*************************************************************************/
+168
+169  title1 "Crude Logistic Regression: Missed Appointments and Screening";
+170
+171  proc logistic data=final.bc_data;
+172      class No_Show_History (ref='0 Missed Appointments') / param=ref;
+173      model Screening(event='1') = No_Show_History;
+174  run;
+
+NOTE: PROC LOGISTIC is modeling the probability that Screening=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: There were 500 observations read from the data set FINAL.BC_DATA.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.06 seconds
+
+
+175
+176  title;
+177
+178  /*************************************************************************/
+179  /* ADJUSTED LOGISTIC REGRESSION                                         */
+180  /*************************************************************************/
+181
+182  title1 "Adjusted Logistic Regression: Missed Appointments and Screening";
+183
+184  proc logistic data=final.bc_data;
+185      class No_Show_History (ref='0 Missed Appointments')
+186            Insurance (ref='Commercial')
+187            Rural_Urban (ref='Urban')
+188            PCP_Assigned (ref='Yes') / param=ref;
+189
+190      model Screening(event='1') = No_Show_History
+191                                  Age
+192                                  Insurance
+193                                  Rural_Urban
+194                                  PCP_Assigned;
+195  run;
+
+NOTE: PROC LOGISTIC is modeling the probability that Screening=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: There were 500 observations read from the data set FINAL.BC_DATA.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.04 seconds
+
+
+196
+197  title;
+198
+199  /*************************************************************************/
+200  /* PART 3: EHR DATA VALIDITY                                         */
+201  /*************************************************************************/
+202
+203  ods text = "^{style [fontweight=bold fontsize=14pt] EHR Data Validity Assessment}";
+204
+205  ods text = 'Age, sex, date of birth, appointments, labs, medical record number or Social Security number, and insurance number are
+205! among the variables most likely to be captured correctly in the EHR. Mammograms, Breast Imaging Reporting and Data System (BI-RADS)
+205! reports, treatment plans, and results for specimens sent to a specialty lab are more likely to be incomplete and inconsistent. In the
+205! Harvard case study, the EHR defaulted to draft and saved the record even though it was unfinished. In addition to being marked draft,
+205! the patient''s record was marked normal.';
+206
+207  ods text = 'Missing external healthcare encounters can place patients in the wrong categories. For example, if a provider does not
+207! have a patient''s previous records, a patient who was seen at another facility and had tests run there may appear to be a new patient
+207! who has never been evaluated for the current condition.';
+208
+209  ods text = 'Patients often seek second opinions because clinicians can reasonably disagree about diagnoses and treatment, especially
+209! in complex cases (Bitterman, 2025). When a patient seeks another professional''s opinion after an abnormal result or a result they
+209! disagree with, loss to follow-up bias can occur. The patient appears to have stopped receiving care, when in reality they went to
+209! another doctor and followed that doctor''s treatment plan. Without documentation of this follow-up, the patient''s record shows a
+209! gap.';
+210
+211  ods text = 'Missing outside mammograms also affect results. If a patient gets a mammogram somewhere other than their primary care
+211! provider and the results are never sent to be uploaded to their chart, the patient appears overdue for screening. Without the results
+211! of the last mammogram, a doctor may have to repeat the test, because mammograms are usually read by comparison with earlier images.
+211! The doctor looks for changes over time, however significant or insignificant they may be. Without prior images or an up-to-date
+211! medical record, tests, biopsies, and screenings may be duplicated. Doctors also like to review results themselves, regardless of
+211! whether another professional has given an opinion on the diagnosis, so pivotal images or results can be missed or misinterpreted.';
+212
+213  ods text = 'Repeating tests and imaging lowers the overall quality of care and slows it down. The patient must wait for results, a
+213! physician must review them, and some lab tests must be sent to other facilities. These delays increase the chances of medical errors,
+213! misdiagnosis, and delayed diagnosis, and they threaten patient safety. Patients who must repeat past tests, such as biopsies and
+213! x-rays, may experience anxiety, stress, unease, and a loss of confidence in their care. Repetition is also a financial burden. Some
+213! insurers cover certain labs or tests only once a year, so patients may have to pay out of pocket for repeats. Delayed treatment is
+213! usually more expensive as well; for example, removing a small mole for testing costs far less than months of chemotherapy.';
+214
+215  ods text = 'In the Harvard case file, the patient waited 18 months, during which her health declined and she progressed to stage II
+215! breast cancer. It is possible that an earlier diagnosis would have kept her illness from progressing to stage II.';
+216
+217  ods text = 'Bitterman, A. D. (2025, April 28). Second opinions are a good idea--but there are caveats. American Medical Association.
+217! https://www.ama-assn.org/public-health/prevention-wellness/second-opinions-are-good-idea-there-are-caveats';
+218
+219  /*************************************************************************/
+220  /* PART 4: EXECUTIVE RECOMMENDATION                                  */
+221  /*************************************************************************/
+222
+223  ods text = "^{style [fontweight=bold fontsize=12pt] Executive Recommendation}";
+224
+225  ods text = "Prepared for the Chief Quality Officer and Quality Improvement
+226  Committee by the Group 3 health informatics consulting team.";
+227
+228  ods text = "^{style [fontweight=bold fontsize=12pt] Summary of Findings}";
+229
+230  ods text = "Our consulting team was commissioned to evaluate breast cancer
+231  screening performance, identify populations at increased risk
+232  of overdue screening, and assess the reliability of electronic
+233  health record (EHR) data used in organizational quality reporting.
+234
+235  Sprague et al. (2021) identified geographic distance, limited
+236  healthcare resources, and access to specialized services as
+237  important barriers to breast cancer control in rural communities.
+238  The assigned Harvard-affiliated CRICO case study illustrates how
+239  an automated EHR reporting error can lead to incorrect patient
+240  communication and delayed diagnosis. Together, these sources
+241  demonstrate that screening improvement requires both operational
+242  and technological interventions.
+243
+244  Our primary research question examined whether missed appointment
+245  history was associated with being up-to-date on breast cancer
+246  screening among patients aged 40-74 after adjusting for age,
+247  insurance type, rural versus urban residence, and primary care
+248  provider assignment.
+249
+250  Preliminary analysis of 500 patient records identified an overall
+251  documented screening completion rate of 76.4 percent. Screening
+252  completion was 78.9 percent among patients with no missed
+253  appointments, 76.2 percent among patients with one missed
+254  appointment, and 66.2 percent among patients with two missed
+255  appointments. These findings suggest that repeated missed
+256  appointments may help identify patients who would benefit from
+257  targeted outreach.
+258
+259  Rural patients also demonstrated lower documented screening
+260  completion than urban patients, at 70.6 percent and 79.4 percent,
+261  respectively. Final regression estimates and statistical
+262  interpretations should be reconciled with the completed SAS
+263  output before submission.
+264
+265  As discussed in our EHR validity assessment, missing external
+266  imaging and follow-up documentation may incorrectly classify
+267  patients as overdue or lost to follow-up. Incomplete records
+268  may also contribute to duplicate imaging, unnecessary costs,
+269  patient anxiety, and delayed diagnosis. Therefore, documented
+270  screening completion should not be interpreted as a perfect
+NOTE: The quoted string currently being processed has become more than 2000 characters long.  You might have unbalanced quotation marks.
+271  measure of actual screening performance. The observational
+272  analysis also cannot establish causation.";
+273
+274  ods text = "^{style [fontweight=bold fontsize=12pt] Recommended Intervention 1: Targeted Patient Navigation}";
+275
+276  ods text = "Leadership should implement a patient navigation program that
+277  prioritizes patients with repeated missed appointments and
+278  overdue breast cancer screening. Navigators should identify
+279  individual barriers, facilitate rescheduling, coordinate
+280  transportation assistance, and communicate through patient
+281  preferred contact methods.
+282
+283  The Community Preventive Services Task Force supports patient
+284  navigation as an evidence-based approach to increasing breast
+285  cancer screening. This intervention directly addresses our
+286  primary research question by treating missed appointments as
+287  potential indicators of access barriers rather than patient
+288  noncompliance.
+289
+290  Expected benefits include improved appointment attendance,
+291  increased screening completion, and more equitable access to
+292  preventive services.";
+293
+294  ods text = "^{style [fontweight=bold fontsize=12pt] Recommended Intervention 2: Improve Rural Access}";
+295
+296  ods text = "The organization should pilot partnerships with community
+297  clinics and mobile mammography providers to reduce travel
+298  requirements for rural patients. Extended appointment hours,
+299  coordinated visits, and transportation assistance should also
+300  be evaluated.
+301
+302  Sprague et al. (2021) identified geographic barriers and
+303  limited access to specialized services as important challenges
+304  in rural breast cancer control. Reducing structural barriers
+305  is also consistent with evidence-based cancer screening
+306  recommendations from the Community Preventive Services
+307  Task Force.
+308
+309  Expected benefits include improved rural screening
+310  participation and reduced travel burdens. Partnerships
+311  should include reliable access to diagnostic imaging and
+312  biopsy services when abnormal findings require follow-up.";
+313
+314  ods text = "^{style [fontweight=bold fontsize=12pt] Recommended Intervention 3: Closed-Loop EHR Follow-Up}";
+315
+316  ods text = "The organization should establish an EHR-based workflow that
+317  tracks imaging orders, finalized results, provider acknowledgment,
+318  patient notification, and completion of recommended diagnostic
+319  follow-up.
+320
+321  Automated safeguards should prevent incomplete or unsigned
+322  reports from generating final patient communications.
+323  Unresolved abnormal findings should appear on an exception
+324  dashboard with designated clinical ownership and escalation
+325  procedures.
+326
+327  The assigned CRICO case study demonstrates the potential
+328  patient safety consequences of inappropriate automation
+329  and incomplete reporting.
+330
+331  Expected benefits include fewer unresolved diagnostic
+332  recommendations, improved patient safety, and greater
+333  accountability throughout the breast imaging process.";
+334
+335  ods text = "^{style [fontweight=bold fontsize=12pt] Data Infrastructure Recommendations}";
+336
+337  ods text = "First, the organization should strengthen interoperability
+338  with external imaging facilities through health information
+339  exchange, standardized clinical data exchange, and reliable
+340  patient matching. External imaging reports and prior images
+341  should be reconciled before patients are classified as
+342  overdue whenever possible.
+343
+344  Second, leadership should establish formal data governance
+345  for breast cancer screening measures. This should include
+346  standardized measure definitions, routine validation against
+347  source records, documentation completeness audits, and clear
+348  ownership of quality reporting.
+349
+350  A centralized dashboard should distinguish confirmed overdue
+351  screenings from cases with incomplete external documentation.
+352  EHR templates and automated notification processes should
+353  also undergo periodic testing with frontline clinicians.
+354  These improvements would strengthen organizational decision
+355  making and support appropriate allocation of resources.";
+356
+357  ods text = "^{style [fontweight=bold fontsize=12pt] Measuring Success}";
+358
+359  ods text = "Leadership should monitor three performance indicators over
+360  the next 12 months.
+361
+362  1. Validated breast cancer screening completion rate:
+363  Increase from the preliminary baseline of 76.4 percent to
+364  at least 85 percent. This measures overall preventive care
+365  performance.
+366
+367  2. Screening completion among patients with two missed
+368  appointments: Increase from 66.2 percent to at least
+369  80 percent. This evaluates improvement within the primary
+370  population identified through our analysis.
+371
+372  3. Timely documented follow-up of actionable abnormal
+373  imaging findings: Achieve at least 95 percent within
+374  clinically appropriate timeframes. This measures diagnostic
+375  safety and care coordination.
+376
+377  These proposed targets are planning goals rather than
+378  established organizational benchmarks. Performance should
+379  be stratified by rural versus urban residence, insurance
+380  type, and clinic location. Leadership should review results
+381  quarterly and refine interventions as needed.";
+382
+383  ods text = "^{style [fontweight=bold fontsize=12pt] Final Recommendation}";
+384
+385  ods text = "We recommend that organizational leadership invest in a
+386  phased breast cancer screening quality improvement initiative
+387  combining patient navigation, rural healthcare access,
+388  and EHR-enabled patient safety improvements.
+389
+390  Our preliminary findings identify repeated missed appointments
+391  and rural residence as potential indicators of lower documented
+392  screening completion. However, incomplete clinical records
+393  demonstrate the need for simultaneous investment in data
+394  reliability.
+395
+396  Leadership should begin with a 90-day implementation pilot,
+397  validate baseline measures, assign operational and technical
+398  accountability, and evaluate outcomes quarterly before
+399  expanding the initiative.
+400
+401  Improving screening performance should not be viewed solely
+402  as increasing the number of mammograms performed. The broader
+403  objective is to ensure equitable access, trustworthy clinical
+404  information, timely diagnostic follow-up, and safer patient
+405  care.";
+406
+407  /*************************************************************************/
+408  /* PART 5: AI EVALUATION                                                 */
+409  /*************************************************************************/
+410
+411  ods text = "^{style [fontweight=bold fontsize=14pt] AI Evaluation}";
+412
+413  ods text = "
+414  I selected ChatGPT instead of Microsoft Copilot or Claude
+415  because its ability to synthesize statistical findings,
+416  scientific literature, and health informatics concepts was
+417  particularly useful for developing an executive recommendation.
+418  The intended audience was healthcare leadership, requiring
+419  a professional, concise, and actionable narrative rather
+420  than a highly technical statistical report. ChatGPT effectively
+421  organized the preliminary findings into meaningful recommendations,
+422  connected the proposed interventions to the research question,
+423  and suggested measurable performance indicators. It also helped
+424  distinguish operational barriers associated with missed appointments
+425  from technological challenges associated with incomplete EHR
+426  documentation.
+427  ";
+428
+429  ods text = "
+430  Despite these strengths, the AI-generated content required
+431  critical evaluation and independent verification. The original
+432  repository did not contain completed SAS output, so preliminary
+433  statistical calculations require comparison with the final
+434  SAS results. Scientific references, odds ratio interpretations,
+435  and claims regarding intervention effectiveness also require
+436  verification. A potential limitation is that the AI may present
+437  observational associations as stronger evidence than warranted.
+438  Additionally, the proposed performance targets are recommendations
+439  rather than established organizational benchmarks. The AI output
+440  was generally appropriate for the Chief Quality Officer and
+441  Quality Improvement Committee, but human review remains necessary
+442  to ensure statistical accuracy, appropriate interpretation,
+443  and organizational feasibility. This experience demonstrates
+444  that generative AI can support healthcare communication and
+445  decision-making but should not replace independent analysis,
+446  source verification, or professional accountability.
+447  ";
+448  /*************************************************************************/
+449  /* CLOSE ODS                                                            */
+450  /*************************************************************************/
+451
+452  ods html close;
